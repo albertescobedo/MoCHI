@@ -844,7 +844,7 @@ class MochiTask():
                     raise ValueError
                 self.models[model_index] = torch.load(
                     os.path.join(directory, i),
-                    map_location = self.device,
+                    map_location = 'cpu',
                     weights_only = False)
                 #Restore custom transformations
                 self.models[model_index].custom_transformations = self.data.custom_transformations
